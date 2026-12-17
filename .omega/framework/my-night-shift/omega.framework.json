@@ -1,0 +1,437 @@
+{
+  "files": [
+    {
+      "artifactId": "agent_spec_my-night-shift-json",
+      "fingerprint": "fnv1a64:ec68c5f1d9ae86e0",
+      "id": "my-night-shift",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "my-night-shift",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/my-night-shift/agents/my-night-shift.json",
+      "uri": "omega://framework/my-night-shift-framework/agents/my-night-shift.json"
+    },
+    {
+      "artifactId": "workflow_my-night-shift-workflow-json",
+      "fingerprint": "fnv1a64:3c73207ea338b519",
+      "id": "my-night-shift-workflow",
+      "kind": "workflow",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "my-night-shift-workflow",
+            "kind": "workflow"
+          }
+        }
+      },
+      "path": ".omega/framework/my-night-shift/workflows/my-night-shift-workflow.json",
+      "uri": "omega://framework/my-night-shift-framework/workflows/my-night-shift-workflow.json"
+    },
+    {
+      "artifactId": "eval_my-night-shift-framework-my-night-shift-agent-eval-json",
+      "fingerprint": "fnv1a64:04f44f5631ee0115",
+      "id": "my-night-shift-framework-my-night-shift-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "my-night-shift-framework-my-night-shift-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/my-night-shift/evals/my-night-shift-framework-my-night-shift-agent-eval.json",
+      "uri": "omega://framework/my-night-shift-framework/evals/my-night-shift-framework-my-night-shift-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_my-night-shift-framework-my-night-shift-workflow-workflow-eval-json",
+      "fingerprint": "fnv1a64:15122774acf4d9fb",
+      "id": "my-night-shift-framework-my-night-shift-workflow-workflow-eval",
+      "kind": "workflow_eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "my-night-shift-framework-my-night-shift-workflow-workflow-eval",
+            "kind": "workflow_eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/my-night-shift/workflow-evals/my-night-shift-framework-my-night-shift-workflow-workflow-eval.json",
+      "uri": "omega://framework/my-night-shift-framework/workflow-evals/my-night-shift-framework-my-night-shift-workflow-workflow-eval.json"
+    },
+    {
+      "artifactId": "custom_my-night-shift-framework-my-night-shift-agent-optimization-json",
+      "fingerprint": "fnv1a64:9b8d7692f9c9b595",
+      "id": "my-night-shift-framework-my-night-shift-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "my-night-shift-framework-my-night-shift-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/my-night-shift/optimizations/my-night-shift-framework-my-night-shift-agent-optimization.json",
+      "uri": "omega://framework/my-night-shift-framework/optimizations/my-night-shift-framework-my-night-shift-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_my-night-shift-framework-my-night-shift-workflow-workflow-optimization-json",
+      "fingerprint": "fnv1a64:3c5d785bd7eab36c",
+      "id": "my-night-shift-framework-my-night-shift-workflow-workflow-optimization",
+      "kind": "workflow_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "my-night-shift-framework-my-night-shift-workflow-workflow-optimization",
+            "kind": "workflow_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/my-night-shift/optimizations/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.json",
+      "uri": "omega://framework/my-night-shift-framework/optimizations/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.json"
+    }
+  ],
+  "id": "my-night-shift-framework",
+  "metadata": {
+    "category": "enterprise",
+    "omega": {
+      "framework": {
+        "agents": 1,
+        "bundleId": "my-night-shift-framework",
+        "evalSuites": 1,
+        "files": 6,
+        "manifest": "omega.framework",
+        "optimizationPlans": 2,
+        "releaseArtifacts": 6,
+        "releaseCommandPlan": {
+          "bundleId": "my-night-shift-framework",
+          "command": "omega",
+          "commands": [
+            {
+              "args": [
+                "omega",
+                "framework",
+                "check",
+                ".omega/framework/my-night-shift/omega.framework.json",
+                "--json"
+              ],
+              "id": "my-night-shift-framework-framework-check",
+              "label": "Check framework bundle",
+              "metadata": {
+                "bundleId": "my-night-shift-framework",
+                "kind": "framework_check"
+              },
+              "produces": [
+                ".omega/framework/my-night-shift-framework.framework-check.json"
+              ],
+              "stdoutPath": ".omega/framework/my-night-shift-framework.framework-check.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/my-night-shift/agents/my-night-shift.json",
+                "--suite",
+                ".omega/framework/my-night-shift/evals/my-night-shift-framework-my-night-shift-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/my-night-shift/agents/my-night-shift.json",
+                ".omega/framework/my-night-shift/evals/my-night-shift-framework-my-night-shift-agent-eval.json"
+              ],
+              "id": "my-night-shift-framework-my-night-shift-agent-eval-eval",
+              "label": "Run agent eval my-night-shift-framework-my-night-shift-agent-eval",
+              "metadata": {
+                "agentId": "my-night-shift",
+                "bundleId": "my-night-shift-framework",
+                "evalSuiteId": "my-night-shift-framework-my-night-shift-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/my-night-shift-framework-my-night-shift-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/my-night-shift-framework-my-night-shift-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "workflow",
+                "eval",
+                ".omega/framework/my-night-shift/workflows/my-night-shift-workflow.json",
+                "--suite",
+                ".omega/framework/my-night-shift/workflow-evals/my-night-shift-framework-my-night-shift-workflow-workflow-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/my-night-shift/workflows/my-night-shift-workflow.json",
+                ".omega/framework/my-night-shift/workflow-evals/my-night-shift-framework-my-night-shift-workflow-workflow-eval.json"
+              ],
+              "id": "my-night-shift-framework-my-night-shift-workflow-workflow-eval-workflow-eval",
+              "label": "Run workflow eval my-night-shift-framework-my-night-shift-workflow-workflow-eval",
+              "metadata": {
+                "bundleId": "my-night-shift-framework",
+                "evalSuiteId": "my-night-shift-framework-my-night-shift-workflow-workflow-eval",
+                "kind": "workflow_eval",
+                "workflowId": "my-night-shift-workflow"
+              },
+              "produces": [
+                ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-eval.workflow-eval.json"
+              ],
+              "stdoutPath": ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-eval.workflow-eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/my-night-shift/optimizations/my-night-shift-framework-my-night-shift-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/my-night-shift/optimizations/my-night-shift-framework-my-night-shift-agent-optimization.json"
+              ],
+              "id": "my-night-shift-framework-my-night-shift-agent-optimization-optimization",
+              "label": "Run agent optimization my-night-shift-framework-my-night-shift-agent-optimization",
+              "metadata": {
+                "bundleId": "my-night-shift-framework",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "my-night-shift-framework-my-night-shift-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/my-night-shift-framework-my-night-shift-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/my-night-shift-framework-my-night-shift-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "workflow",
+                "optimize",
+                "--plan",
+                ".omega/framework/my-night-shift/optimizations/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/my-night-shift/optimizations/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.json"
+              ],
+              "id": "my-night-shift-framework-my-night-shift-workflow-workflow-optimization-optimization",
+              "label": "Run workflow optimization my-night-shift-framework-my-night-shift-workflow-workflow-optimization",
+              "metadata": {
+                "bundleId": "my-night-shift-framework",
+                "kind": "workflow_optimization",
+                "optimizationPlanId": "my-night-shift-framework-my-night-shift-workflow-workflow-optimization"
+              },
+              "produces": [
+                ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.workflow-optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.workflow-optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/my-night-shift/agents/my-night-shift.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/my-night-shift-framework.framework-check.json",
+                "--eval-result",
+                ".omega/framework/my-night-shift-framework-my-night-shift-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/my-night-shift-framework-my-night-shift-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/my-night-shift/agents/my-night-shift.json",
+                ".omega/framework/my-night-shift-framework.framework-check.json",
+                ".omega/framework/my-night-shift-framework-my-night-shift-agent-eval.eval.json",
+                ".omega/framework/my-night-shift-framework-my-night-shift-agent-optimization.optimization.json"
+              ],
+              "id": "my-night-shift-framework-my-night-shift-agent-optimization-release",
+              "label": "Create governed agent release my-night-shift",
+              "metadata": {
+                "agentId": "my-night-shift",
+                "bundleId": "my-night-shift-framework",
+                "kind": "agent_release",
+                "optimizationPlanId": "my-night-shift-framework-my-night-shift-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/my-night-shift-framework-my-night-shift-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/my-night-shift-framework-my-night-shift-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/my-night-shift/agents/my-night-shift.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-workflow-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireWorkflowEvalPass\":true,\"requireWorkflowOptimizationEvidence\":true,\"requireWorkflowCommunicationProfileEvidence\":false,\"requireWorkflowCommunicationPolicyEvidence\":false,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/my-night-shift-framework.framework-check.json",
+                "--workflow-eval-result",
+                ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-eval.workflow-eval.json",
+                "--workflow-optimization-result",
+                ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.workflow-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/my-night-shift/agents/my-night-shift.json",
+                ".omega/framework/my-night-shift-framework.framework-check.json",
+                ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-eval.workflow-eval.json",
+                ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.workflow-optimization.json"
+              ],
+              "id": "my-night-shift-framework-my-night-shift-workflow-workflow-optimization-release",
+              "label": "Create governed workflow release my-night-shift-workflow",
+              "metadata": {
+                "agentId": "my-night-shift",
+                "autoWorkflowCommunicationPolicy": false,
+                "bundleId": "my-night-shift-framework",
+                "kind": "workflow_release",
+                "optimizationPlanId": "my-night-shift-framework-my-night-shift-workflow-workflow-optimization",
+                "protocolEvolutionRequired": false,
+                "workflowId": "my-night-shift-workflow"
+              },
+              "produces": [
+                ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.release.json"
+            }
+          ],
+          "id": "my-night-shift-framework-release-command-plan",
+          "stores": {
+            "releaseStore": ".omega/releases.json",
+            "workflowCommunicationPolicyStore": ".omega/workflow-communication-policies.json"
+          }
+        },
+        "source": "@omega/core/framework",
+        "workflowEvalSuites": 1,
+        "workflows": 1
+      }
+    },
+    "omegaSchemaArtifactKind": "framework_bundle",
+    "omegaSchemaVersion": "2026-05-25",
+    "signals": [
+      "governed"
+    ],
+    "source": "omega.init"
+  },
+  "name": "My Night Shift Framework Bundle",
+  "releaseArtifacts": [
+    {
+      "fingerprint": "fnv1a64:ec68c5f1d9ae86e0",
+      "id": "agent_spec_my-night-shift-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "my-night-shift",
+        "omega": {
+          "framework": {
+            "bundleId": "my-night-shift-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/my-night-shift-framework/agents/my-night-shift.json"
+    },
+    {
+      "fingerprint": "fnv1a64:3c73207ea338b519",
+      "id": "workflow_my-night-shift-workflow-json",
+      "kind": "workflow",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "my-night-shift-framework",
+            "contentType": "application/json"
+          }
+        },
+        "workflowId": "my-night-shift-workflow"
+      },
+      "uri": "omega://framework/my-night-shift-framework/workflows/my-night-shift-workflow.json"
+    },
+    {
+      "fingerprint": "fnv1a64:04f44f5631ee0115",
+      "id": "eval_my-night-shift-framework-my-night-shift-agent-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "my-night-shift-framework-my-night-shift-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "my-night-shift-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/my-night-shift-framework/evals/my-night-shift-framework-my-night-shift-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:15122774acf4d9fb",
+      "id": "eval_my-night-shift-framework-my-night-shift-workflow-workflow-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "my-night-shift-framework-my-night-shift-workflow-workflow-eval",
+        "evaluator": "workflow",
+        "omega": {
+          "framework": {
+            "bundleId": "my-night-shift-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/my-night-shift-framework/workflow-evals/my-night-shift-framework-my-night-shift-workflow-workflow-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:c2c6d5b18c29048b",
+      "id": "custom_my-night-shift-framework-my-night-shift-agent-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "my-night-shift-framework",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "my-night-shift-framework-my-night-shift-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/my-night-shift-framework/optimizations/my-night-shift-framework-my-night-shift-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:87d9c460e1f847e7",
+      "id": "custom_my-night-shift-framework-my-night-shift-workflow-workflow-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "my-night-shift-framework",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "my-night-shift-framework-my-night-shift-workflow-workflow-optimization",
+        "optimizer": "workflow"
+      },
+      "uri": "omega://framework/my-night-shift-framework/optimizations/my-night-shift-framework-my-night-shift-workflow-workflow-optimization.json"
+    }
+  ]
+}
