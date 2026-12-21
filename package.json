@@ -10,6 +10,7 @@
     "framework": "omega framework check .omega/framework/*/omega.framework.json --json",
     "check:scaffold": "tsx scripts/check-scaffold.ts",
     "test:crash-recovery": "tsx --test tests/crash-recovery.test.ts",
+    "test:stage4": "tsx --test tests/stage4.test.ts",
     "prepack": "npm run check:scaffold"
   },
   "dependencies": {
