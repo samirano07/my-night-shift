@@ -1,12 +1,12 @@
 import { EchoModelProvider, OmegaRuntime, ProviderRegistry, SkillRegistry, ToolRegistry, type AgentSpec } from "@future-agi/omega-core";
 import agentJson from "./omega.agent.json" with { type: "json" };
-import { scaffoldTools } from "./tools.js";
+import { agentTools } from "./tools.js";
 import { scaffoldSkills } from "./skills.js";
 
 const agent = agentJson as AgentSpec;
 const providers = new ProviderRegistry().register(new EchoModelProvider());
 const tools = new ToolRegistry();
-for (const tool of scaffoldTools) {
+for (const tool of agentTools) {
   tools.register(tool);
 }
 // The spec's skills are registered too: a spec that declares a skill nothing registers is blocked

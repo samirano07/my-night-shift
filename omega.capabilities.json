@@ -1,51 +1,52 @@
 {
   "protocol": "omega-project-capabilities/v0",
   "metadata": {
-    "source": "omega init",
+    "source": "my-night-shift/tools.ts",
     "agentId": "my-night-shift",
-    "note": "Generated declarations for the capabilities this spec references. The tools are STUBS: they return a receipt marked stubbed/replaceBeforeProduction, never real work. Implement them in tools.ts (the SDK path, `pnpm start`) and delete the matching entry here before release."
+    "note": "Declarations for the capabilities this spec references. All three tools are implemented in tools.ts. Each is local and side-effect-free: approval_request records a request for human review, search_docs reads local documentation, and create_ticket returns a draft that is never submitted. Submitting a ticket to an external tracker remains a separate action a caller must approve."
   },
   "tools": [
     {
       "name": "approval_request",
-      "description": "Create a reviewable approval request before external action.",
+      "description": "Record a reviewable approval request for a high-risk action. Makes no external change: it returns the request a human must review before that action runs.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
+        "properties": {
+          "action": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "required": ["action"],
+        "additionalProperties": false
       },
       "annotations": {
         "title": "Approval Request",
-        "readOnly": false,
+        "readOnly": true,
         "destructive": false,
         "idempotent": true,
-        "risk": "high",
+        "risk": "low",
         "approval": {
-          "mode": "always",
-          "reason": "Generated approval or handoff tool stub must be reviewed before external action."
+          "mode": "never",
+          "reason": "Writes no external state. The high-risk action this request describes is what a reviewer approves, so gating the request itself would only loop."
         },
         "evidence": {
           "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
+          "kinds": ["argument_keys", "content_preview"],
           "maxPreviewChars": 1200
         },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "approval_required"
+        "provenance": { "kind": "local", "source": "my-night-shift/tools.ts" }
       }
     },
     {
       "name": "search_docs",
-      "description": "Search reviewed documentation.",
+      "description": "Search the reviewed documentation in this workspace (Markdown and plain-text files) and return the best matching excerpts.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
+        "properties": {
+          "query": { "type": "string" },
+          "limit": { "type": "integer" }
+        },
+        "required": ["query"],
+        "additionalProperties": false
       },
       "annotations": {
         "title": "Search Docs",
@@ -55,31 +56,28 @@
         "risk": "low",
         "approval": {
           "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+          "reason": "Read-only search over local documentation."
         },
         "evidence": {
           "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
+          "kinds": ["argument_keys", "content_preview"],
           "maxPreviewChars": 1200
         },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
+        "provenance": { "kind": "local", "source": "my-night-shift/tools.ts" }
       }
     },
     {
       "name": "create_ticket",
-      "description": "Draft or create a support ticket after approval policy is satisfied.",
+      "description": "Draft a support ticket from a summary. Returns a draft only: nothing is submitted to an external tracker.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
+        "properties": {
+          "summary": { "type": "string" },
+          "details": { "type": "string" },
+          "priority": { "type": "string", "enum": ["low", "normal", "high"] }
+        },
+        "required": ["summary"],
+        "additionalProperties": false
       },
       "annotations": {
         "title": "Create Ticket",
@@ -89,23 +87,14 @@
         "risk": "low",
         "approval": {
           "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+          "reason": "Produces a local draft and submits nothing. Filing it in a real tracker is an external action a caller must approve separately."
         },
         "evidence": {
           "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
+          "kinds": ["argument_keys", "content_preview"],
           "maxPreviewChars": 1200
         },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
+        "provenance": { "kind": "local", "source": "my-night-shift/tools.ts" }
       }
     }
   ],
@@ -115,10 +104,7 @@
       "version": "0.0.0-omega-init",
       "description": "Generated scaffold skill for approval-aware-execution. Replace with a reviewed manifest before release.",
       "instructions": "Treat \"approval-aware-execution\" as capability intent generated from the project brief, not as reviewed policy. When the task calls for approval aware execution, plan the step explicitly, use only the tools this agent declares, and cite the evidence each returns. Replace this generated manifest with a reviewed one before release.",
-      "metadata": {
-        "source": "omega init",
-        "preview": true
-      }
+      "metadata": { "source": "omega init", "preview": true }
     }
   ]
 }
