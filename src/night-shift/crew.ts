@@ -14,9 +14,8 @@ import {
 import { analyzeLocally } from "./cycles.js";
 import { redact } from "./config.js";
 
-// The three Night Crew agents, defined with Omega's own `agent()` and run in-process through a single
-// `createOmega` app. They are registered together on one app because only a registered handoff target
-// can actually be routed: `runAgent` registers one agent and would report a handoff as blocked.
+// Three Omega agents execute in isolated runtimes.
+// Explicit handoffs carry validated workflow data between stages.
 
 export interface WorkQueueItem {
   readonly finding: Finding;
@@ -82,10 +81,7 @@ export interface NightCrew {
   readonly verification: OmegaAgent;
 }
 
-/**
- * Builds the three agents. Each declares the next one as a handoff target, so the routing is visible
- * in the run receipt and the app can actually resolve it.
- */
+/** Builds three Omega agents connected through explicit handoffs. */
 export function createNightCrew(options: CrewOptions): NightCrew {
   const triage = agent({
     id: "triage",
@@ -162,10 +158,63 @@ export interface InvocationRecord {
 export interface CrewRunResult {
   readonly handoffs: readonly HandoffStep[];
   readonly finalContent: string;
+  readonly planningContent?: string;
   readonly modelCalls: number;
   readonly invocations: readonly InvocationRecord[];
 }
+
+/** Retry only transient transport failures and temporary server errors. */
+export function isTransientModelFailure(error: unknown): boolean {
+  let current: unknown = error;
+
+  for (let depth = 0; depth < 5; depth += 1) {
+    if (!current || typeof current !== "object") break;
+
+    const item = current as {
+      code?: unknown;
+      status?: unknown;
+      statusCode?: unknown;
+      message?: unknown;
+      cause?: unknown;
+    };
+
+    const code = String(item.code ?? "");
+    const status = Number(item.status ?? item.statusCode ?? 0);
+    const message = String(item.message ?? "");
+
+    if (
+      code === "USAGE_CAP_EXCEEDED" ||
+      code === "PLANNING_RESPONSE_INVALID" ||
+      (status >= 400 && status < 500) ||
+      /usage cap|maxModelCalls|quota exhausted|invalid api key|unauthorized|forbidden|rate limit/i.test(message) ||
+      /\b(400|401|402|403|404|422|429)\b/.test(message)
+    ) {
+      return false;
+    }
+
+    if (
+      [500, 502, 503, 504].includes(status) ||
+      ["ECONNRESET", "ETIMEDOUT", "EAI_AGAIN",
+       "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"].includes(code) ||
+      /fetch failed|connection reset|socket hang up|connect timeout/i.test(message) ||
+      /\b(500|502|503|504)\b/.test(message)
+    ) {
+      return true;
+    }
+
+    current = item.cause;
+  }
+
+  return false;
+}
+
 export interface CrewRunOptions {
+  /** Optional bounded recovery for qualifying runs only. */
+  readonly recovery?: {
+    readonly callsRemaining: () => number;
+    readonly delayMs: number;
+    readonly onRetry: (agentId: string) => Promise<void>;
+  };
   /** Provider to call. In rehearsal this counts calls but never reaches a network. */
   readonly providers: readonly ModelProvider[];
   readonly now?: () => Date;
@@ -199,34 +248,39 @@ export async function runCrewPass(
   let modelCalls = 0;
   const invocations: InvocationRecord[] = [];
 
-  // A real app, so the registered handoff targets resolve; with an injected invoker it is unused.
+  // Each live agent executes in its own Omega runtime.
   //
   // `modelRetry: false` is load-bearing for the call budget. The runtime has its OWN bounded transient
   // retry (default 3 retries, on 500/502/503/504, connection resets and interrupted streams), separate
   // from the provider-level `retry: false`. Each runtime retry re-enters the provider and so consumes
   // another metered call; leaving it on means one logical turn can spend up to four counted calls.
-  const app =
-    options.invoke === undefined
-      ? createOmega({
-          providers: options.providers,
-          agents: [crew.triage, crew.planning, crew.verification],
-          defaultAgent: "triage",
-          modelRetry: false,
-          // The runtime's own hard ceiling: one run, one request. Without it the runtime may send a
-          // structured-output repair turn or a final tool-free turn, costing a second metered call.
-          maxModelCalls: options.maxModelCallsPerRun ?? 1,
-          onModelCallLimit: "finish"
-        })
-      : null;
+  // Isolate each agent to prevent automatic delegation tools.
+  // Explicit handoffs below preserve the three-agent workflow.
+  const appFor = (agentId: string) => {
+    if (
+      agentId !== "triage" &&
+      agentId !== "planning" &&
+      agentId !== "verification"
+    ) {
+      throw new Error("Unknown Night Shift agent");
+    }
 
-  const invoke =
-    options.invoke ??
+    return createOmega({
+      providers: options.providers,
+      agents: [crew[agentId]],
+      defaultAgent: agentId,
+      modelRetry: false,
+      maxModelCalls: options.maxModelCallsPerRun ?? 1,
+      onModelCallLimit: "finish"
+    });
+  };
+
+  const invokeOnce = options.invoke ??
     (async (agentId: string, input: string) => {
-      if (app === null) throw new Error("no app and no invoker");
+      const app = appFor(agentId);
       modelCalls += 1;
       const invocation = modelCalls;
-      // maxHandoffs:0 keeps this turn to the named agent; the orchestration below performs the
-      // handoff explicitly so each stage's real output is journalled between agents.
+      // The workflow explicitly transfers data between agent runtimes.
       const output = await app.run(agentId, input, { maxHandoffs: 0 });
       // `content` is the answer; `reasoning` is separate and must never be parsed as the decision.
       const answer = extractAnswerText(output);
@@ -242,6 +296,57 @@ export async function runCrewPass(
     });
 
 
+
+
+  // At most one extra attempt across the entire crew pass.
+  // Each attempt still goes through the capped provider.
+  let recoveryUsed = false;
+
+  const invoke = async (
+    agentId: string,
+    input: string
+  ): Promise<string> => {
+    try {
+      return await invokeOnce(agentId, input);
+    } catch (error) {
+      const recovery = options.recovery;
+
+      if (
+        !recovery ||
+        recoveryUsed ||
+        !isTransientModelFailure(error)
+      ) {
+        throw error;
+      }
+
+      const stages = ["triage", "planning", "verification"]
+        .filter(id => options.only === undefined || options.only.includes(id));
+
+      const stageIndex = stages.indexOf(agentId);
+
+      if (stageIndex < 0) throw error;
+
+      const requiredCalls = stages.length - stageIndex;
+
+      // Preserve enough budget to finish the remaining stages.
+      if (recovery.callsRemaining() < requiredCalls) {
+        throw error;
+      }
+
+      recoveryUsed = true;
+      await recovery.onRetry(agentId);
+
+      await new Promise<void>(resolve => {
+        setTimeout(resolve, recovery.delayMs);
+      });
+
+      if (recovery.callsRemaining() < requiredCalls) {
+        throw error;
+      }
+
+      return invokeOnce(agentId, input);
+    }
+  };
 
   const scan = payload.scan;
 
@@ -384,5 +489,5 @@ export async function runCrewPass(
     }
   }
 
-  return { handoffs, finalContent, modelCalls, invocations };
+  return { handoffs, finalContent, modelCalls, invocations, ...(planningOutput !== undefined ? { planningContent: planningOutput } : {}) };
 }

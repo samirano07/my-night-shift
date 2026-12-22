@@ -81,6 +81,7 @@ export interface ScanLike {
 }
 
 export interface RunnerDeps {
+  readonly usageLedger?: UsageLedger;
   readonly now?: () => Date;
   readonly sleep?: (ms: number) => Promise<void>;
   /** Injected scanner, so tests never touch git or the network. */
@@ -151,10 +152,14 @@ function freshState(config: NightShiftConfig, now: Date): NightShiftState {
 }
 
 /** Rebuilds the in-memory ledger so the cap survives a restart. */
-function restoreLedger(state: NightShiftState, config: NightShiftConfig): UsageLedger {
-  const ledger = new UsageLedger({ maxCalls: config.maxModelCalls });
+function restoreLedger(
+  state: NightShiftState,
+  config: NightShiftConfig,
+  shared?: UsageLedger
+): UsageLedger {
+  const ledger = shared ?? new UsageLedger({ maxCalls: config.maxModelCalls });
   const used = Math.min(state.modelCallsUsed, config.maxModelCalls);
-  for (let index = 0; index < used; index += 1) ledger.reserveCall();
+  for (let index = ledger.callsUsed; index < used; index += 1) ledger.reserveCall();
   return ledger;
 }
 
@@ -233,7 +238,7 @@ export async function runNightShift(
       });
     }
     initialized = true;
-    ledger = restoreLedger(state, config);
+    ledger = restoreLedger(state, config, deps.usageLedger);
     if (state.modelCallsUsed > 0) {
       await logger.info("runner", "restore-budget", `model calls already consumed: ${state.modelCallsUsed}`);
     }
@@ -302,6 +307,7 @@ export async function runNightShift(
 
       // Model path: only for genuinely new/changed findings, only while budget remains.
       let modelCallsThisCycle = 0;
+      const callsBeforeCycle = ledger.callsUsed;
       let validated: ValidatedDecisions = { decisions: [], rejected: [], uncovered: [] };
       if (plan.needsModel && !state.quotaExhausted && !deps.invokeAgent && config.usesLiveModel) {
         try {
@@ -313,7 +319,31 @@ export async function runNightShift(
               analyses: null,
               checks: null
             },
-            { providers: deps.providers ?? [], now }
+            {
+              providers: deps.providers ?? [],
+              now,
+              ...(deps.usageLedger && config.mode === "qualifying"
+                ? {
+                    recovery: {
+                      callsRemaining: () => ledger.callsRemaining,
+                      delayMs: 15000,
+                      onRetry: async (agentId: string) => {
+                        await logger.warn(
+                          "crew",
+                          "transient-retry",
+                          "Temporary model failure; retrying " +
+                            agentId + " once after 15 seconds",
+                          {
+                            taskId: cycleId,
+                            detail: "Remaining model calls: " +
+                              ledger.callsRemaining
+                          }
+                        );
+                      }
+                    }
+                  }
+                : {})
+            }
           );
           modelCallsThisCycle = crewResult.modelCalls;
           for (const handoff of crewResult.handoffs) {
@@ -324,7 +354,7 @@ export async function runNightShift(
           }
           // The planning agent's reply is validated against the findings actually sent, so the
           // workflow only ever acts on decisions it can tie back to a real finding.
-          validated = validateDecisions(crewResult.finalContent, sent);
+          validated = validateDecisions(crewResult.planningContent ?? "", sent);
           if (validated.decisions.length > 0) {
             await logger.info(
               "planning",
@@ -359,6 +389,13 @@ export async function runNightShift(
             await logger.warn("planning", "model-decisions", `response rejected: ${message}`, { taskId: cycleId });
           } else {
             await logger.error("crew", "model-pass", `model pass failed: ${message}`, { taskId: cycleId });
+          }
+        } finally {
+          if (deps.usageLedger) {
+            modelCallsThisCycle = ledger.callsUsed - callsBeforeCycle;
+            if (ledger.callsRemaining <= 0) {
+              state = { ...state, quotaExhausted: true };
+            }
           }
         }
       } else if (plan.needsModel && deps.invokeAgent) {
@@ -578,7 +615,7 @@ export async function writeReport(
     "",
     "## Agents",
     "",
-    "Triage → Planning → Verification (Omega agents, registered on one app so handoffs route).",
+    "Triage → Planning → Verification (isolated Omega runtimes with explicit, recorded handoffs).",
     "",
     "## Totals",
     "",

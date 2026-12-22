@@ -18,7 +18,8 @@
     "test:model-id": "tsx --test tests/night-shift-model-id.test.ts",
     "test:structured": "tsx --test tests/night-shift-structured-output.test.ts",
     "test:one-turn": "tsx --test tests/night-shift-one-turn.test.ts",
-    "prepack": "npm run check:scaffold"
+    "prepack": "npm run check:scaffold",
+    "test:transient": "tsx --test tests/night-shift-transient-recovery.test.ts"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.5.0",

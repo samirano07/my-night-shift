@@ -296,3 +296,64 @@ Sandbox: local, network none cannot be enforced on this host (no network confine
 - Operate: ready. Workflow/run trace receipt exists
 - Learn: ready. Learning signals remain supervised or explicitly disabled
 - Ship: needs_review. Development release record exists and production promotion remains gated
+
+## Live agent execution and recovery
+
+Night Shift uses three Omega agents. Each agent runs in an isolated
+Omega runtime to prevent automatic delegation tools from interfering
+with the expected response format.
+
+### Agent responsibilities
+
+| Agent | Responsibility |
+| --- | --- |
+| Triage | Organizes repository findings and produces a work queue. |
+| Planning | Produces structured remediation decisions for supplied finding IDs. |
+| Verification | Reviews analyses and available verification evidence. |
+
+### Explicit handoffs
+
+The TypeScript orchestrator transfers triage context into the planning
+request and delivers combined analyses to verification. Each handoff
+records the source, destination, timestamp and delivered byte count.
+
+Planning output is retained separately from the verification response.
+Only validated decisions matching supplied findings are accepted.
+Findings without an accepted model decision receive deterministic
+local analysis.
+
+### Model usage controls
+
+- The qualifying workflow uses a shared provider and usage ledger.
+- The configured run budget is eight model calls.
+- Each provider invocation reserves a call before dispatch.
+- Failed attempts consume budget.
+- Provider and Omega automatic retries are disabled.
+- Each individual agent invocation has a one-call runtime ceiling.
+- Checkpoint recovery restores the recorded usage count.
+
+### Transient failure recovery
+
+A qualifying crew pass may retry one failed agent once after a
+15-second delay when a recognized temporary transport or server
+failure occurs. Recovery requires enough remaining model calls
+to finish the outstanding stages.
+
+Authentication failures, invalid structured responses and exhausted
+budgets do not trigger this recovery policy.
+
+If recovery is unavailable or fails, deterministic repository
+analysis continues and the failure is recorded.
+
+### Evidence and execution modes
+
+- Rehearsal exercises scheduling and checkpoint recovery without
+  live model inference.
+- Gemini preflight checks a single live planning request.
+- Qualifying mode performs scheduled repository monitoring,
+  bounded model-assisted analysis and verification.
+- Unchanged findings do not automatically trigger repeated inference.
+
+The morning report distinguishes model usage, local analysis,
+checkpoint activity and unresolved findings. A recommendation
+alone does not establish that a source issue was fixed.

@@ -1,10 +1,11 @@
-import { EchoModelProvider, OmegaRuntime, ProviderRegistry, SkillRegistry, ToolRegistry, createProviderFromModel, type AgentSpec, type ModelProvider } from "@future-agi/omega-core";
+import { EchoModelProvider, OmegaRuntime, ProviderRegistry, SkillRegistry, ToolRegistry, type AgentSpec } from "@future-agi/omega-core";
 import agentJson from "./omega.agent.json" with { type: "json" };
 import { agentTools } from "./tools.js";
 import { scaffoldSkills } from "./skills.js";
 import { ConfigError, resolveConfig, QUALIFYING_MIN_MINUTES } from "./src/night-shift/config.js";
 import { Logger } from "./src/night-shift/logger.js";
 import { runNightShift } from "./src/night-shift/runner.js";
+import { buildProvider } from "./src/night-shift/provider.js";
 import { DEFAULT_GEMINI_USAGE_CAP, UsageLedger, capProviderUsage } from "./src/usage-cap.js";
 
 // The single entrypoint for this project. `NIGHT_SHIFT_MODE` selects what it does:
@@ -80,9 +81,18 @@ async function main(): Promise<number> {
     return 2;
   }
 
+  const live = config.usesLiveModel
+    ? buildProvider({
+        model: config.model,
+        maxCalls: config.maxModelCalls,
+        maxRunTokens: DEFAULT_GEMINI_USAGE_CAP.maxRunTokens
+      })
+    : undefined;
+
   const summary = await runNightShift(config, {
     // Qualifying calls a real provider; rehearsal passes none, so nothing can reach the network.
-    providers: config.usesLiveModel ? [buildLiveProvider(config.model)] : []
+    providers: live ? [live.provider] : [],
+    ...(live ? { usageLedger: live.ledger } : {})
   });
 
   console.log(
@@ -91,16 +101,6 @@ async function main(): Promise<number> {
   );
   if (summary.reportPath.length > 0) console.log(`Report: ${summary.reportPath}`);
   return summary.exitCode;
-}
-
-/** Builds the capped live provider chain for qualifying mode. */
-function buildLiveProvider(model: string): ModelProvider {
-  // Only qualifying mode reaches this, so smoke and rehearsal never construct a billed route.
-  const provider = createProviderFromModel(model);
-  return capProviderUsage(
-    provider,
-    new UsageLedger({ maxCalls: DEFAULT_GEMINI_USAGE_CAP.maxCalls, maxRunTokens: DEFAULT_GEMINI_USAGE_CAP.maxRunTokens })
-  );
 }
 
 main()
