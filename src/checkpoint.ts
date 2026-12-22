@@ -33,13 +33,19 @@ const delay = (ms: number): Promise<void> =>
     setTimeout(resolve, ms);
   });
 
+/** Preserve UTF-16 key ordering for compatibility with existing checksums. */
+function compareCheckpointKeys(a: string, b: string): number {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
 /** Orders object keys so two semantically equal payloads serialize identically. */
 function sortKeys(value: unknown): unknown {
   if (Array.isArray(value)) return value.map((item) => sortKeys(item));
   if (value === null || typeof value !== "object") return value;
   const source = value as Record<string, unknown>;
   const ordered: Record<string, unknown> = {};
-  for (const key of Object.keys(source).sort()) {
+  for (const key of Object.keys(source).sort(compareCheckpointKeys)) {
     ordered[key] = sortKeys(source[key]);
   }
   return ordered;

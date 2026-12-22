@@ -11,6 +11,13 @@
     "check:scaffold": "tsx scripts/check-scaffold.ts",
     "test:crash-recovery": "tsx --test tests/crash-recovery.test.ts",
     "test:stage4": "tsx --test tests/stage4.test.ts",
+    "test:phase1": "tsx --test tests/night-shift-phase1.test.ts",
+    "preflight:sonar": "tsx scripts/sonar-preflight.ts",
+    "preflight:gemini": "tsx scripts/gemini-preflight.ts",
+    "test:phase1-5": "tsx --test tests/night-shift-phase1-5.test.ts",
+    "test:model-id": "tsx --test tests/night-shift-model-id.test.ts",
+    "test:structured": "tsx --test tests/night-shift-structured-output.test.ts",
+    "test:one-turn": "tsx --test tests/night-shift-one-turn.test.ts",
     "prepack": "npm run check:scaffold"
   },
   "dependencies": {

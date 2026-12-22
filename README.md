@@ -29,6 +29,201 @@ to implemented.
 
 Model id: `echo`.
 
+## AI providers: two separate systems
+
+This project uses two unrelated AI providers. They are deliberately kept apart, and neither can
+silently take over the other's traffic.
+
+| | Tirion Desktop (development) | Omega runtime (the agent) |
+|---|---|---|
+| Purpose | Writes the code in this repository | Runs the Night Shift agents |
+| Provider | Sail Research API | Google Gemini API |
+| Model | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Configurable via `NIGHT_SHIFT_MODEL`, default `google:gemini-2.5-flash` |
+| Endpoint | `https://api.sailresearch.com` via a local OpenAI-compatible proxy at `http://127.0.0.1:8787` | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| Credential | Held by Tirion Desktop | `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) |
+| Budget | Not applicable | 8 model calls for the whole qualifying run |
+
+**The Omega runtime never calls the Sail Research proxy and never uses DeepSeek.** Its provider is
+built by `createProviderFromModel("google:…")`, whose route is fixed:
+
+```js
+google: { baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+          apiKeyEnv: "GEMINI_API_KEY", apiKeyEnvAliases: ["GOOGLE_API_KEY"], kind: "openai-compatible" }
+```
+
+An inherited OpenAI-compatible environment variable therefore **cannot** redirect Gemini traffic:
+
+- `OPENAI_BASE_URL` is read only in the `openai-responses` branch, guarded by `vendor === "openai"`.
+  The `openai-compatible` branch passes `baseUrl: route.baseUrl`, the constant above — there is no
+  environment override for the Google route.
+- The API key is `GEMINI_API_KEY`, else `GOOGLE_API_KEY`. `OPENAI_API_KEY` is never consulted.
+- The provider id is the full spec (`google:gemini-2.5-flash`), so substitution requires an explicit
+  `NIGHT_SHIFT_MODEL` change, which config validation and the log both record.
+
+Consequently the Omega runtime runs independently of Tirion Desktop. Stopping Tirion, closing the
+proxy, or unsetting proxy variables does not affect a qualifying run — only `GEMINI_API_KEY` matters.
+
+**Smoke mode does not test Gemini.** It registers `EchoModelProvider`, which is a deterministic local
+stub: `Echo: hello from my-night-shift` and `model calls used: 1 of 8` prove the cap and the runtime
+plumbing work, and prove nothing about Gemini connectivity. Only qualifying mode constructs a real
+Gemini provider, so live connectivity is first exercised when you launch a qualifying run.
+
+## Night Shift execution
+
+`npm run start` is the one entrypoint. What it does is chosen by `NIGHT_SHIFT_MODE`, which defaults
+to `smoke`: an accidental start can never begin a multi-hour run.
+
+| Mode | What it does | Duration | Model calls |
+|---|---|---|---|
+| `smoke` (default) | One capped echo call, proving the wiring | seconds | 1 |
+| `rehearsal` | Short, deterministic, fully offline Night Crew loop | 1–359 min | **0** |
+| `qualifying` | The long run over the real repository | 360–1440 min, default 370 | ≤ 8 |
+
+
+### Smoke
+
+```powershell
+npm.cmd run start
+```
+
+### Short rehearsal
+
+Offline by construction: rehearsal passes no provider, so no live model can be reached.
+
+```powershell
+$env:NIGHT_SHIFT_MODE='rehearsal'
+$env:NIGHT_SHIFT_DURATION_MINUTES='2'
+$env:NIGHT_SHIFT_POLL_SECONDS='30'
+$env:NIGHT_SHIFT_RUN_ID='rehearsal-01'
+npm.cmd run start
+```
+
+### Qualifying
+
+```powershell
+$env:NIGHT_SHIFT_MODE='qualifying'
+$env:NIGHT_SHIFT_MODEL='google:gemini-2.5-flash'
+$env:NIGHT_SHIFT_DURATION_MINUTES='370'
+$env:NIGHT_SHIFT_POLL_SECONDS='600'
+$env:NIGHT_SHIFT_RUN_ID='night-2026-12-22'
+npm.cmd run start
+```
+
+Qualifying mode refuses `echo` as its model: an echo run would be six hours of nothing.
+
+### Choosing a run ID
+
+`NIGHT_SHIFT_RUN_ID` is the identity of a run and the name of its directory. Use letters, digits, dot,
+underscore or hyphen. **A new id starts a fresh run; reusing an id resumes the interrupted one.**
+Omitting it generates `run-<timestamp>`.
+
+### Resuming an interrupted run
+
+Set the same `NIGHT_SHIFT_RUN_ID` and run the same command. Completed cycles are recovered, the model
+budget continues from where it stopped, and the scheduled completion time does not move. Time while
+the process was down is not counted as active execution; the report records the resume count.
+
+### Where things live
+
+| What | Where |
+|---|---|
+| Live log | `runs/<run-id>/night-shift.log` (human) and `events.jsonl` (one JSON record per line) |
+| Morning Report | `runs/<run-id>/morning-report.md` |
+| Summary | `runs/<run-id>/summary.json` |
+| Checkpoint | `.night-shift/<run-id>/state.json` (atomic, SHA-256 verified) |
+| Runner lock | `.night-shift/<run-id>/runner.lock` |
+
+Watch a run from another window:
+
+```powershell
+Get-Content runs\<run-id>\night-shift.log -Wait -Tail 20
+```
+
+### The eight-call budget
+
+A qualifying run may make at most eight live model calls in total, enforced by `capProviderUsage`
+wrapping the provider before any call. The count is persisted in the checkpoint, so a restart cannot
+reset it. Nothing model-free is metered: scanning, hashing, git inspection, verification and report
+formatting never call a model. New findings are analyzed once; unchanged findings are never re-sent.
+
+### Rehearsal vs qualifying evidence
+
+Rehearsal evidence is labelled in three places: the log's first line, `summary.json` (`"qualifying": false`),
+and the Morning Report header. Rehearsal never spends a model call and never satisfies the
+six-hour requirement. Only a `qualifying` run that actually ran is qualifying evidence.
+
+### Why not `npm run workflow`
+
+`omega workflow run` builds and calls the provider inside Omega's own runner. Neither
+`capProviderUsage` nor `RunJournal` can be placed in that call path, so that route is uncapped and
+uncheckpointed. It is not a qualifying entrypoint.
+
+### SonarQube
+
+Set `SONAR_HOST_URL`, `SONAR_TOKEN` and `SONAR_PROJECT_KEY` to enable real SonarQube findings.
+Issues are scoped to the project, filtered to the current branch (or `SONAR_BRANCH`), paginated, and
+fetched under a 15-second timeout. A 401/403 reports a credential problem, a 404 reports a wrong
+project key, and a timeout reports unavailability — none of these ever looks like a clean project.
+Without the variables the run names exactly which are missing and falls back to local analysis.
+
+### Preflights (run these before a qualifying run)
+
+Both commands are read-only, exit on their own, never start the scheduler, and never print a
+credential.
+
+```powershell
+npm.cmd run preflight:sonar     # project identity, real issue counts, main-branch quality gate
+npm.cmd run preflight:gemini    # exactly one Gemini request through the real provider path
+```
+
+**`preflight:gemini` is the only check that proves Gemini connectivity.** Smoke mode uses a local
+echo stub and proves nothing about the network. The preflight builds the provider exactly as a
+qualifying run does (`retry: false`, wrapped in `capProviderUsage`) and pins its budget to **one**
+call, so it cannot spend part of the eight-call run budget. Evidence lands in
+`runs/preflight-gemini/gemini-preflight.log` and `runs/preflight-sonar/sonar-preflight.log`.
+
+| Outcome | Exit code |
+|---|---|
+| PASS — provider answered, evidence written | 0 |
+| Provider or configuration failed | 1 |
+| Missing credential or invalid configuration | 2 |
+| Connected, but the reply yielded zero usable decisions | 4 |
+
+Exit `4` is the important distinction: the provider answered, so credentials and routing are fine, but
+the reply could not be turned into a validated decision. It is reported separately from `1` so that
+"cannot connect" is never confused with "connected, produced nothing usable".
+
+### Model-driven planning
+
+When a live model is available, the planning agent's reply is validated against the findings actually
+sent: `findingId`, `priority` (`p0`–`p3`), `risk`, `recommendedAction`, `rationale` and
+`requiresHumanReview`. A decision that names an unknown finding, duplicates one, or carries an invalid
+enum is **rejected individually** and logged; that finding then keeps its deterministic analysis. The
+model therefore influences real prioritisation and human-review flags, but can never invent a finding
+or silently override a rule. Credential-shaped text is redacted before anything is sent, and at most
+eight findings travel in one call.
+
+### Structured output
+
+The planning agent declares an `output` schema (`DECISION_OUTPUT_SCHEMA`). Omega sends it to the vendor
+as a native `response_format` on the Chat Completions route that `google:` uses, and validates the reply
+against it — the model is constrained to the shape rather than merely asked for it. The prompt also
+forbids Markdown, code fences, prose outside the JSON, extra fields and invented finding ids.
+
+The parser tolerates a reply wrapped in a fence or surrounded by prose (it scans for balanced braces,
+so trailing text cannot break it), then still validates every decision strictly. Anything unparseable
+or unmatched falls back to deterministic analysis and is logged.
+
+Only the final answer is parsed. Omega keeps reasoning in `RunOutput.reasoning`, separate from
+`RunOutput.content`, and `extractAnswerText` reads the latter only.
+
+### The retry guarantee
+
+The provider is built with `retry: false`, which makes the SDK skip its retrying wrapper entirely
+rather than merely configuring it. This matters: with default retries one metered call could reach the
+provider up to four times, so eight counted calls could have meant thirty-two requests. With retries
+off, one counted call is one request.
+
 ## What Was Created
 
 - `omega.agent.json`: portable agent spec for `my-night-shift`.

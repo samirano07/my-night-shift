@@ -79,23 +79,38 @@ export class UsageLedger {
 /**
  * Wraps a provider so every call is counted against `ledger` before it is dispatched. The ledger is
  * shared with the caller, so a resumed run keeps counting rather than restarting at zero.
+ *
+ * The wrapper is built on a prototype of `provider`, NOT as a spread copy. A real provider carries
+ * most of its state on its class prototype — `id`, and the symbol-keyed declarations the runtime reads
+ * (`OMEGA_MODEL_PROVIDER_PHYSICAL_MAP`, the spend-budget binding, the server-tool route). Spreading
+ * copies only own enumerable properties, so a spread wrapper silently loses `id`, and the runtime then
+ * throws `Cannot read properties of undefined (reading 'split')` while listing configured models —
+ * before any request is dispatched. Delegating through the prototype keeps every getter intact and
+ * still lets `generate`/`stream` be counted.
  */
 export function capProviderUsage(provider: ModelProvider, ledger: UsageLedger): ModelProvider {
-  return {
-    ...provider,
-    async generate(request: ModelRequest) {
+  const wrapper = Object.create(provider) as ModelProvider;
+  Object.defineProperty(wrapper, "generate", {
+    value: async (request: ModelRequest) => {
       ledger.reserveCall();
       return provider.generate(request);
     },
-    ...(provider.stream
-      ? {
-          async *stream(request: ModelRequest) {
-            ledger.reserveCall();
-            yield* provider.stream!(request);
-          }
-        }
-      : {})
-  } as ModelProvider;
+    enumerable: true,
+    configurable: true,
+    writable: true
+  });
+  if (typeof provider.stream === "function") {
+    Object.defineProperty(wrapper, "stream", {
+      value: async function* (request: ModelRequest) {
+        ledger.reserveCall();
+        yield* provider.stream!(request);
+      },
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
+  }
+  return wrapper;
 }
 
 /**

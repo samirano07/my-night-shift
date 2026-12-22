@@ -5,3 +5,9 @@
 node_modules/
 dist/
 .env
+# Night Shift runtime state and evidence: never committed.
+.night-shift/
+runs/
+.smoke/
+.tirion-doctor.json
+.env.local
