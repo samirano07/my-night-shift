@@ -102,6 +102,12 @@ function normaliseSeverity(value: unknown): Severity {
   return (SEVERITIES.includes(text) ? text : "major") as Severity;
 }
 
+function stripTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === "/") end--;
+  return url.slice(0, end);
+}
+
 /** Strips the `projectKey:` prefix SonarQube puts on component keys. */
 function componentPath(component: string, projectKey: string): string {
   const prefix = `${projectKey}:`;
@@ -120,7 +126,7 @@ export async function querySonarIssues(options: SonarIssueQuery): Promise<SonarQ
   const timeoutMs = options.timeoutMs ?? 15_000;
   const pageSize = Math.min(options.pageSize ?? 100, 500);
   const maxPages = options.maxPages ?? 20;
-  const base = config.hostUrl.replace(/\/+$/, "");
+  const base = stripTrailingSlashes(config.hostUrl);
   const branchParam = config.branch ? `&branch=${encodeURIComponent(config.branch)}` : "";
 
   const findings: Finding[] = [];
@@ -235,7 +241,7 @@ export async function queryQualityGate(options: {
 }): Promise<QualityGateResult> {
   const { config } = options;
   const fetchImpl = options.fetchImpl ?? sonarFetch;
-  const base = config.hostUrl.replace(/\/+$/, "");
+  const base = stripTrailingSlashes(config.hostUrl);
   const branchParam = config.branch ? `&branch=${encodeURIComponent(config.branch)}` : "";
   const url = `${base}/api/qualitygates/project_status?projectKey=${encodeURIComponent(config.projectKey)}${branchParam}`;
 
@@ -280,7 +286,7 @@ export async function queryProject(options: {
 }): Promise<{ available: boolean; key: string; name: string; reason: string }> {
   const { config } = options;
   const fetchImpl = options.fetchImpl ?? sonarFetch;
-  const base = config.hostUrl.replace(/\/+$/, "");
+  const base = stripTrailingSlashes(config.hostUrl);
   const url = `${base}/api/components/show?component=${encodeURIComponent(config.projectKey)}`;
   try {
     const response = await fetchImpl(url, config.token, options.timeoutMs ?? 10_000);

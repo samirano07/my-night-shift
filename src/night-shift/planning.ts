@@ -169,9 +169,15 @@ function extractJson(content: string): unknown {
   const trimmed = content.trim();
   if (trimmed.length === 0) throw new PlanningResponseError("the response was empty");
 
-  const fenced = /```(?:json|JSON)?\s*\n?([\s\S]*?)```/i.exec(content);
+  const opening = content.indexOf("```");
   const candidates: string[] = [];
-  if (fenced) candidates.push(fenced[1]);
+  if (opening >= 0) {
+    const start = opening + 3;
+    const end = content.indexOf("```", start);
+    if (end >= 0) {
+      candidates.push(content.slice(start, end).replace(/^json/i, "").trimStart());
+    }
+  }
   candidates.push(content);
 
   for (const candidate of candidates) {

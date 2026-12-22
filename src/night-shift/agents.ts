@@ -103,7 +103,7 @@ const RULES: readonly DetectionRule[] = [
     severity: "minor",
     description: "A `!` non-null assertion is unchecked at runtime; prefer an explicit guard.",
     pattern: /\w!\.(?!\s*$)/,
-    unless: /^\s*(\/\/|\*)|!==|!=/
+    unless: /(?:^\s*(?:\/\/|\*))|!=/
   },
   {
     rule: "console-log-in-source",
@@ -121,7 +121,7 @@ const RULES: readonly DetectionRule[] = [
     rule: "empty-catch-block",
     severity: "major",
     description: "An empty catch block swallows the error silently.",
-    pattern: /catch\s*(\([^)]*\))?\s*\{\s*\}/
+    pattern: /catch\s*(?:\([^)]*\)\s*)?\{\s*\}/
   },
   {
     rule: "disabled-test-or-lint",
