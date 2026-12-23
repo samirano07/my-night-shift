@@ -1,0 +1,80 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Night Shift • Morning report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0d20;color:#f8f6ff;font:15px/1.55 system-ui}main{max-width:1136px;margin:auto;padding:0 24px 40px}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{height:76px}b,button,small,nav,a,summary,footer{font: bold 13px/1.5 monospace;letter-spacing:.4px}header b{font-size:19px;letter-spacing:2px}a{color:#91edde;text-decoration:none}a:hover{text-decoration:underline}small,footer{color:#b6b7da;font-size:12px}em{color:#70f8ca;font-style:normal}button{background:#212341;color:#eceaff;border:1px solid #41476a;padding:9px 14px;cursor:pointer}button:hover,button:focus-visible{border-color:#88ffdf;color:white}#play{background:#ffdc84;color:#241a37;box-shadow:0 4px #bc745b;border:0;padding:11px 18px}#play:hover{background:#fff0a2}section,article{min-width:0;border:1px solid #3c416b;background:#161932;border-radius:9px;overflow:hidden}#hero{position:relative;isolation:isolate;padding:35px 38px 38px;background:#272155}#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}#hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#161431fa 0%,#191535e8 28%,transparent 72%);z-index:-1}#hero small{color:#ffdb80;letter-spacing:2px}h1{margin:16px 0 0;line-height:1}#title{width:min(440px,100%);image-rendering:pixelated}p{margin:12px 0;color:#cccee8}#hero p{max-width:440px;color:white;margin-bottom:20px;text-shadow:1px 1px #14142c}#hero a{margin-left:16px;color:white}#stats,.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 24px}article{padding:18px 20px}strong{font:900 29px monospace;display:block;margin:6px 0}article span{font-size:13px;color:#b9bfdd}nav{justify-content:flex-start;border-bottom:1px solid #393c61;gap:10px}nav button{background:none;border:none;border-bottom:3px solid transparent;color:#afb0d0;padding:10px 15px}nav button.active{color:#79ffce;border-color:currentColor}section{margin-top:18px;padding:22px}h2{font-size:19px;margin:0}#rail{display:flex;gap:4px;margin:20px 0 9px}#rail button{padding:0;height:27px;flex:1;border:0;background:#545d94}#rail button:nth-child(5n+1){background:#787ace}#rail button.active,#rail button:hover{background:#ffda83;box-shadow:0 0 10px #ffcf7240}#detail{border-top:1px dashed #40466c;padding-top:14px;margin:16px 0 0}.cards{grid-template-columns:repeat(3,1fr)}.cards article{padding:18px}.bot{width:47px;image-rendering:pixelated;vertical-align:middle;margin-right:12px}.cards b{font-size:16px}details{border-top:1px solid #373c62;padding:15px 0}summary{cursor:pointer;overflow-wrap:anywhere}select{padding:10px;background:#27294a;color:white;border:1px solid #535884}footer{margin-top:26px}#queue p{overflow-wrap:anywhere}.gold{color:#ffda83}@media(max-width:720px){main{padding:0 12px 28px}header{height:auto;padding:15px 0}header b{font-size:15px}#hero{padding:24px 18px;background:#191535}#sky{height:150px;top:auto}#hero{padding-bottom:160px}#hero:before{display:none}#stats{grid-template-columns:1fr 1fr;gap:8px}.cards{grid-template-columns:1fr}article,section{padding:14px}nav{gap:0}nav button{padding:10px 7px;font-size:12px}#rail{gap:2px}#hero a{display:inline-block;margin:12px 5px}strong{font-size:25px}}
+</style>
+<main><header><b><em>✦</em> NIGHT SHIFT</b><small>MY-NIGHT-SHIFT &nbsp; / &nbsp; 23 DEC 2026</small><a href="https://github.com/samirano07/my-night-shift">GitHub ↗</a></header>
+<section id="hero"><canvas id="sky" width="480" height="140"></canvas><small>★ &nbsp; MORNING REPORT &nbsp; / &nbsp; RUN COMPLETE</small><h1 aria-label="Shift complete"><canvas id="title" width="83" height="8"></canvas></h1>
+<p>Good morning, Samiran. Your crew analyzed 23 findings overnight. Two need human review. All 23 remain open.</p>
+<button id="play">▶ Play shift replay</button><a href="#queue" id="jump">Review findings ↓</a></section>
+<div id="stats"></div>
+<nav><button class="active">01 &nbsp;Run replay</button><button>02 &nbsp;Findings (23)</button><button>03 &nbsp;Evidence</button></nav>
+<div id="replay"><section><div class="row"><h2>Checkpoint timeline</h2><small><em>37 / 37 SAVED</em> · IST</small></div><div id="rail"></div><div class="row"><small>21:57 START</small><small>04:07 FINISH</small></div><p id="detail" aria-live="polite"></p></section>
+<div class="cards"></div></div>
+<section id="queue" hidden><div class="row"><h2>Review queue</h2><select aria-label="Filter findings"><option>All findings</option><option>Gemini</option><option>Local</option><option>High risk</option></select></div><p>Open a row for a suggested action and source line. The log counts two human reviews without listing their IDs here. Risk and review status are separate.</p><div id="list"></div></section>
+<section id="proof" hidden><h2>Run evidence</h2><p>22 Dec 21:57 → 23 Dec 04:07 IST · 370 minutes elapsed · 0.9 minutes active · 0 resumes. The runner waited ten minutes between scans and skipped inference on unchanged findings.</p><p>SonarQube preflight passed with zero open issues. The local scanner flagged 23 patterns using separate rules. Check whether CLI output and examples are intentional before making changes.</p><div id="links"></div></section>
+<footer><span>QUALIFYING-20261222-215650 · SNAPSHOT</span><a href="https://github.com/samirano07/my-night-shift/commit/20d4e2815aa3f49ede902859b745e77086157dbc">COMMIT 20d4e28 ↗</a></footer></main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const c=$('#sky').getContext('2d'),box=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(Math.floor(x),Math.floor(y),w,h)};
+let seed=37;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+const g=c.createLinearGradient(0,0,0,112);['#28245f','#644395','#c4669d','#ff997a','#ffe493'].forEach((f,i)=>g.addColorStop(i/4,f));box(0,0,480,140,g);
+for(let i=0;i<105;i++){let x=rand()*480,y=rand()*53;box(x,y,1,1,'#ffeddb');if(i%14===0){box(x-1,y,3,1,'white');box(x,y-2,1,5,'white')}}
+for(let i=-26;i<=26;i++){let w=Math.round(Math.sqrt(676-i*i));if(i<5||i%5)box(344-w,66+i,w*2,1,i<0?'#fff6be':'#ffda88')}
+for(let i=0;i<31;i++){let x=rand()*480,y=38+rand()*42;box(x,y,10+rand()*42,1,'#ffb6ad90');box(x+8,y-2,10,2,'#ffb6ad80')}
+for(let k=0;k<3;k++)for(let x=0;x<480;x++){let y=80+11*k+10*Math.sin(x/22+k*2)+4*Math.sin(x/7+k)+2*Math.sin(x/3);box(x,y,1,100,['#92528c','#513976','#292452'][k])}
+box(0,103,480,37,'#644489');for(let i=0;i<220;i++){let y=103+rand()*37;box(344+(rand()-.5)*(y-90)*3,y,rand()*12,1,'#ffae89')}
+function pine(x,y,h,f){for(let i=0;i<h;i++){let w=Math.floor(i*.21*(1-(i%7)/17));box(x-w,y-h+i,w*2+1,1,f)}}
+for(let x=0;x<480;x++){let y=137-Math.abs(x-342)*.32+3*Math.sin(x/15);box(x,y,1,90,'#141631');if(x%6===0&&Math.abs(x-342)>49&&Math.abs(x-402)>22)pine(x,y+3,8+rand()*29,'#151631')}
+let ink='#171733';for(let i=0;i<40;i++){box(391-i*.12,74+i,3,1,ink);box(412+i*.12,74+i,3,1,ink);box(391+i*.66,74+i,2,1,ink);box(415-i*.66,74+i,2,1,ink)}
+box(384,71,39,4,ink);box(389,56,28,16,ink);for(let i=0;i<4;i++)box(391+i*6,59,5,8,i===3?'#ff9672':'#ffe794');for(let i=0;i<10;i++)box(402-i*2,47+i,i*4+2,1,ink);box(402,30,1,22,ink);box(401,29,3,2,'#ffec96');box(403,32,11,5,'#fa6986');box(414,34,5,5,'#fa6986');
+for(let x of [269,282,458,476])pine(x,140,53+rand()*30,'#0e1028');
+const alphabet={S:'0f10100e01011e',H:'1111111f111111',I:'1f04040404041f',F:'1f10101e101010',T:'1f040404040404',C:'0f10101010100f',O:'0e11111111110e',M:'111b1515111111',P:'1e11111e101010',L:'1010101010101f',E:'1f10101e10101f'};
+let t=$('#title').getContext('2d');[...'SHIFT COMPLETE'].forEach((l,i)=>alphabet[l]?.match(/../g).forEach((v,y)=>{for(let x=0;x<5;x++)if(parseInt(v,16)&(16>>x)){t.fillStyle='#87568c';t.fillRect(i*6+x,y+1,1,1);t.fillStyle='#fff6e2';t.fillRect(i*6+x,y,1,1)}}));
+$('#stats').innerHTML=[['WALL CLOCK','6h 10m','0.9 min active'],['ANALYZED','23 / 23','8 Gemini · 15 local'],['MODEL CALLS','3 / 8','5 calls unused'],['FIXES APPLIED','0','2 need review']].map(([a,b,d],i)=>'<article><small>'+a+'</small><strong style="color:'+['#fff','#77f5cf','#bcabff','#ffda83'][i]+'">'+b+'</strong><span>'+d+'</span></article>').join('');
+function tab(i){['replay','queue','proof'].forEach((id,j)=>{$('#'+id).hidden=i!==j;all('nav button')[j].classList.toggle('active',i===j)})}
+all('nav button').forEach((b,i)=>b.onclick=()=>tab(i));$('#jump').onclick=()=>tab(1);
+for(let n=1;n<=37;n++){let b=document.createElement('button');b.title='Cycle '+n;b.setAttribute('aria-label',b.title);b.onclick=()=>{all('#rail button').forEach(a=>a.classList.toggle('active',a===b));$('#detail').innerHTML='<em>Cycle '+String(n).padStart(2,'0')+' / 37</em> &nbsp; '+(n===1?'23 findings analyzed. Three calls produced eight validated decisions.':'Monitoring cycle · Checkpoint generation '+(n-1)+' · No additional model calls.')};$('#rail').append(b)}$('#rail button').click();
+$('.cards').innerHTML=['Triage','Planning','Verification'].map((a,i)=>'<article><canvas class="bot" width=14 height=13></canvas><b>'+a+'</b><p>'+['Scanned 21 files and sent 2,000 bytes of context to Planning.','Validated eight decisions and passed 2,605 bytes to Verification.','All 23 patterns still matched. Check the source before closing any item.'][i]+'</p></article>').join('');
+all('.bot').forEach((b,i)=>{let p=b.getContext('2d');p.fillStyle=['#77f5cf','#bcabff','#ffda83'][i];for(let r of [[6,0,2,3],[2,3,10,7],[0,5,14,4],[4,10,6,2],[2,12,3,1],[9,12,3,1]])p.fillRect(...r);p.fillStyle=ink;p.fillRect(3,5,8,4);p.fillStyle='white';p.fillRect(4,6,1,2);p.fillRect(9,6,1,2)});
+const repo='https://github.com/samirano07/my-night-shift/blob/',src=repo+'20d4e2815aa3f49ede902859b745e77086157dbc/',ev=repo+'main/evidence/';
+const items=[],prefix='src/night-shift/';
+function add(file,lines,rule,action){for(let line of lines)items.push({file:file+'.ts',line,rule,action})}
+add('scripts/gemini-preflight',[74],'Explicit any','Check whether this is a sample. For live input use a schema or narrow unknown.');
+add(prefix+'agents',[130],'Disabled check','Confirm whether a directive is active or simply part of the scanner pattern.');
+add(prefix+'cycles',[84],'Type assertion','Review the cast and replace unsafe typing with a validated parser where applicable.');
+for(let [f,ls] of [['quickstart',[43,44,98,102]],['scripts/check-scaffold',[26]],['scripts/gemini-preflight',[246,247]],['scripts/smoke-tools',[24,27,30,33,46,50]],['scripts/sonar-preflight',[110,111]]])add(f,ls,'Console output','Check whether this output is part of the CLI. Route incidental diagnostics through the logger.');
+for(let [f,l] of [['runner',224],['sonar',263]])add(prefix+f,[l],'Non-null assertion','Check the value explicitly and report a descriptive error if it is absent.');
+add(prefix+'agents',[117,118],'TODO / FIXME','Check for a scanner self-match before opening a follow-up issue.');
+add(prefix+'cycles',[87],'TODO / FIXME','Check whether this is a real outstanding task and assign an owner if needed.');
+const filter=$('select');filter.onchange=()=>{$('#list').innerHTML=items.map(({file,line,rule,action},i)=>{let risk=i===13?'High':i>=17||(i>=3&&i<8)?'Low':'Medium';return [true,i<8,i>=8,risk==='High'][filter.selectedIndex]?'<details><summary>'+rule+' · '+file+'#L'+line+'</summary><p><em>'+(i<8?'Gemini':'Local')+'</em> · '+risk+' risk · Unresolved</p><p>'+action+'</p><a href="'+src+file+'#L'+line+'" target="_blank" rel="noopener">View original line ↗</a></details>':''}).join('')};filter.onchange();
+$('#links').innerHTML=['qualifying/morning-report.md','qualifying/summary.json','qualifying/night-shift.log','qualifying/events.jsonl','sonarqube/sonar-preflight.log','crash-recovery/summary.json'].map(f=>'<p><a href="'+ev+f+'">'+f+' ↗</a></p>').join('')+'<small>Post-run visualization of supplied evidence. Recommendations are condensed. Crash recovery was a separate rehearsal.</small>';
+const play=$('#play'),bars=all('#rail button');
+let timer=null,index=0;
+function pause(){
+ clearTimeout(timer);timer=null;
+ play.textContent=index===0||index===37?'▶ Play shift replay':'▶ Resume replay';
+}
+function advance(){
+ bars[index].click();
+ index++;
+ bars.forEach((b,i)=>{b.style.background=i<index-1?'#54c9ab':''});
+ play.textContent='Ⅱ Pause · '+index+'/37';
+ if(index===37){
+  $('#detail').innerHTML='<em>Shift complete · 37 checkpoints</em> &nbsp; 6h 10m elapsed · 3 of 8 model calls · 23 findings open.';
+  pause();return
+ }
+ timer=setTimeout(advance,index===1?2200:210);
+}
+play.onclick=()=>{
+ if(timer!==null){pause();return}
+ tab(0);if(index===37)index=0;
+ advance();
+ if(innerWidth<721)$('#rail').scrollIntoView({block:'nearest'});
+};
+bars.forEach((b,i)=>b.addEventListener('click',event=>{
+ if(!event.isTrusted)return;
+ index=i+1;pause();bars.forEach(x=>x.style.background='');
+}));
+all('nav button').forEach(b=>b.addEventListener('click',pause));
+$('#jump').addEventListener('click',pause);
+</script></html>
