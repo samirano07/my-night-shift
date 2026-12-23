@@ -357,3 +357,128 @@ analysis continues and the failure is recorded.
 The morning report distinguishes model usage, local analysis,
 checkpoint activity and unresolved findings. A recommendation
 alone does not establish that a source issue was fixed.
+
+
+## Verified Overnight Run Results
+
+Night Shift completed an unattended overnight monitoring run on
+22?23 December 2026 using three Omega agents, live Gemini inference,
+SonarQube integration and persistent checkpoints.
+
+### Execution summary
+
+| Metric | Result |
+|---|---|
+| Run ID | qualifying-20261222-215650 |
+| Execution mode | Qualifying |
+| Status | Completed |
+| Started (IST) | 22 December 2026, 9:57 PM |
+| Finished (IST) | 23 December 2026, 4:07 AM |
+| Wall-clock duration | 370 minutes (6 hours 10 minutes) |
+| Active execution | 0.9 minutes |
+| Polling interval | 10 minutes |
+| Monitoring cycles | 37 |
+| Repository scans | 37 |
+| Checkpoints written | 37 |
+| Findings discovered | 23 |
+| Findings analyzed | 23 |
+| Gemini-assisted decisions | 8 |
+| Deterministic analyses | 15 |
+| Automated fixes | 0 |
+| Failed tasks | 0 |
+| Model calls consumed | 3 of 8 |
+| Model quota exhausted | No |
+| Resumes during overnight run | 0 |
+| SonarQube | Available |
+
+**Execution commit:** [20d4e28](https://github.com/samirano07/my-night-shift/commit/20d4e2815aa3f49ede902859b745e77086157dbc)
+
+### Multi-agent execution
+
+The workflow uses Gemini 3.5 Flash Lite through three isolated
+Omega runtimes with explicit, recorded handoffs.
+
+| Agent | Responsibility | Observed result |
+|---|---|---|
+| Triage | Organize repository findings | Delivered 2,000 bytes to Planning |
+| Planning | Produce structured remediation decisions | 8 validated model decisions |
+| Verification | Review analyses and available evidence | Received 2,605 bytes from Planning |
+
+The first monitoring cycle analyzed all 23 findings. Eight received
+validated model decisions and the remaining fifteen received
+deterministic analysis.
+
+Subsequent monitoring cycles detected no new or changed findings,
+allowing the workflow to avoid redundant model requests.
+
+The recorded wall-clock duration includes scheduled waiting between
+repository scans. Active execution time is reported separately.
+
+The workflow produced remediation recommendations for human review.
+No source-code fixes were automatically applied during this run.
+
+### Overnight execution evidence
+
+| Evidence | Description |
+|---|---|
+| [Execution summary](evidence/qualifying/summary.json) | Machine-readable execution metrics |
+| [Morning report](evidence/qualifying/morning-report.md) | Findings, verification outcomes and recommendations |
+| [Timestamped execution log](evidence/qualifying/night-shift.log) | Agent handoffs, polling cycles and checkpoint activity |
+| [Structured events](evidence/qualifying/events.jsonl) | Machine-readable event history |
+
+### Crash recovery demonstration
+
+A separate five-minute rehearsal demonstrated recovery from an
+interrupted execution using persistent checkpoints.
+
+| Metric | Result |
+|---|---|
+| Run ID | crash-demo-20261222-200250 |
+| Mode | Rehearsal |
+| Status | Completed |
+| Resume count | 1 |
+| Monitoring cycles | 10 |
+| Checkpoints written | 10 |
+| Findings analyzed | 23 |
+| Failed tasks | 0 |
+| Live model calls | 0 |
+
+The recovery demonstration was performed separately from the
+uninterrupted overnight run.
+
+- [Crash recovery summary](evidence/crash-recovery/summary.json)
+- [Crash recovery execution log](evidence/crash-recovery/night-shift.log)
+- [Crash recovery morning report](evidence/crash-recovery/morning-report.md)
+
+### SonarQube Cloud
+
+The recorded SonarQube preflight passed the quality gate on the
+main branch with zero open issues.
+
+| Metric | Recorded result |
+|---|---|
+| Quality gate | Passed |
+| Open issues | 0 |
+| New code reliability | A |
+| New code security | A |
+| New code maintainability | A |
+| New code duplication | 1.1% |
+| Security hotspots reviewed | 100% |
+
+- [SonarQube preflight evidence](evidence/sonarqube/sonar-preflight.log)
+- [SonarQube Cloud dashboard](https://sonarcloud.io/summary/overall?id=samirano07_my-night-shift)
+
+The local repository scanner uses additional heuristic rules, so its
+findings can differ from SonarQube's reported issues.
+
+### Reliability and cost controls
+
+- Persistent checkpoints and checksum validation.
+- Recovery from interrupted execution.
+- Shared model usage accounting.
+- Configurable eight-call model budget.
+- Bounded transient failure recovery.
+- Structured planning response validation.
+- Deterministic fallback when model inference is unavailable.
+- Incremental analysis of new and changed findings.
+- Timestamped execution evidence and morning reports.

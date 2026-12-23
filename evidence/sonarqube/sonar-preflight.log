@@ -1,0 +1,14 @@
+2026-12-22T16:22:49.831Z PASS
+SonarQube preflight (read-only)
+host        https://sonarcloud.io
+project     samirano07_my-night-shift
+branch      main
+token       present, 40 characters (never printed)
+PASS  project identity: samirano07_my-night-shift (my-night-shift)
+PASS  issues: 0 open
+PASS  quality gate: OK
+      new_reliability_rating=1 (OK) threshold 1
+      new_security_rating=1 (OK) threshold 1
+      new_maintainability_rating=1 (OK) threshold 1
+      new_duplicated_lines_density=1.1 (OK) threshold 3
+      new_security_hotspots_reviewed=100.0 (OK) threshold 100

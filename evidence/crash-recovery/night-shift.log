@@ -1,0 +1,78 @@
+2026-12-22T14:33:09.939Z [warn] runner init -> REHEARSAL — this evidence is not a qualifying run | short deterministic run, 5 min, zero live model calls
+2026-12-22T14:33:09.949Z [info] runner init -> starting rehearsal run crash-demo-20261222-200250 | duration 5 min, poll 30s, model budget 8
+2026-12-22T14:33:10.591Z [info] triage scan -> scanned 21 files, 23 actionable task=cycle-001 | new 23, changed 0, unchanged 0
+2026-12-22T14:33:10.594Z [info] triage sonarqube -> findings retrieved task=cycle-001
+2026-12-22T14:33:10.596Z [info] planning analyze -> analyzed 23 findings (0 by model, 23 deterministic; 1 need human review) task=cycle-001
+2026-12-22T14:33:10.610Z [info] verification check -> d02f161188659f1a-c03a5cd5: unresolved task=cycle-001 | Rule typescript-explicit-any still matches scripts/gemini-preflight.ts:74.
+2026-12-22T14:33:10.612Z [info] verification check -> 44d7e6e644774bd6-08eef3cd: unresolved task=cycle-001 | Rule disabled-test-or-lint still matches src/night-shift/agents.ts:130.
+2026-12-22T14:33:10.613Z [info] verification check -> 3cdb690a763c844a-44e16f9f: unresolved task=cycle-001 | Rule typescript-as-any-cast still matches src/night-shift/cycles.ts:84.
+2026-12-22T14:33:10.614Z [info] verification check -> 4628feb8fb38b179-65bd854d: unresolved task=cycle-001 | Rule console-log-in-source still matches quickstart.ts:42.
+2026-12-22T14:33:10.616Z [info] verification check -> 4628feb8fb38b179-c0d74008: unresolved task=cycle-001 | Rule console-log-in-source still matches quickstart.ts:43.
+2026-12-22T14:33:10.617Z [info] verification check -> 4628feb8fb38b179-699fb2ae: unresolved task=cycle-001 | Rule console-log-in-source still matches quickstart.ts:88.
+2026-12-22T14:33:10.618Z [info] verification check -> 4628feb8fb38b179-12620df5: unresolved task=cycle-001 | Rule console-log-in-source still matches quickstart.ts:92.
+2026-12-22T14:33:10.619Z [info] verification check -> 844881f8627b924e-c23a2c68: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/check-scaffold.ts:26.
+2026-12-22T14:33:10.621Z [info] verification check -> 83e11ed173a3bce6-1bd022ae: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/gemini-preflight.ts:246.
+2026-12-22T14:33:10.622Z [info] verification check -> 83e11ed173a3bce6-a2ca7a0f: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/gemini-preflight.ts:247.
+2026-12-22T14:33:10.623Z [info] verification check -> 62af941d1c1756b8-f7ef5974: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/smoke-tools.ts:24.
+2026-12-22T14:33:10.624Z [info] verification check -> 62af941d1c1756b8-10ed038e: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/smoke-tools.ts:27.
+2026-12-22T14:33:10.625Z [info] verification check -> 62af941d1c1756b8-2f02cd26: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/smoke-tools.ts:30.
+2026-12-22T14:33:10.626Z [info] verification check -> 62af941d1c1756b8-0b30e339: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/smoke-tools.ts:33.
+2026-12-22T14:33:10.627Z [info] verification check -> 62af941d1c1756b8-9940aa0c: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/smoke-tools.ts:46.
+2026-12-22T14:33:10.628Z [info] verification check -> 62af941d1c1756b8-32321843: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/smoke-tools.ts:50.
+2026-12-22T14:33:10.629Z [info] verification check -> 87eb661b959abfcc-1bd022ae: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/sonar-preflight.ts:110.
+2026-12-22T14:33:10.630Z [info] verification check -> 87eb661b959abfcc-a2ca7a0f: unresolved task=cycle-001 | Rule console-log-in-source still matches scripts/sonar-preflight.ts:111.
+2026-12-22T14:33:10.631Z [info] verification check -> f81389a94e35e2c7-833d9716: unresolved task=cycle-001 | Rule non-null-assertion still matches src/night-shift/runner.ts:219.
+2026-12-22T14:33:10.632Z [info] verification check -> 67d87de2daaebc20-b863023a: unresolved task=cycle-001 | Rule non-null-assertion still matches src/night-shift/sonar.ts:263.
+2026-12-22T14:33:10.633Z [info] verification check -> cf16cb2a2f4230cc-9b8bf46a: unresolved task=cycle-001 | Rule todo-or-fixme still matches src/night-shift/agents.ts:117.
+2026-12-22T14:33:10.634Z [info] verification check -> cf16cb2a2f4230cc-f2a86568: unresolved task=cycle-001 | Rule todo-or-fixme still matches src/night-shift/agents.ts:118.
+2026-12-22T14:33:10.634Z [info] verification check -> db79759feb5fcf3b-14e21b4c: unresolved task=cycle-001 | Rule todo-or-fixme still matches src/night-shift/cycles.ts:87.
+2026-12-22T14:33:10.641Z [info] runner checkpoint -> saved cycle-001 task=cycle-001 | generation 0, active 1s, model calls 0/8
+2026-12-22T14:33:10.641Z [info] runner wait -> sleeping 30s until the next poll
+2026-12-22T14:33:41.295Z [info] triage scan -> scanned 21 files, 0 actionable task=cycle-002 | new 0, changed 0, unchanged 23
+2026-12-22T14:33:41.296Z [info] triage sonarqube -> findings retrieved task=cycle-002
+2026-12-22T14:33:41.297Z [info] planning analyze -> no new findings; deferring analysis until the next poll task=cycle-002
+2026-12-22T14:33:41.310Z [info] runner checkpoint -> saved cycle-002 task=cycle-002 | generation 1, active 1s, model calls 0/8
+2026-12-22T14:33:41.311Z [info] runner wait -> sleeping 30s until the next poll
+2026-12-22T14:34:11.896Z [info] triage scan -> scanned 21 files, 0 actionable task=cycle-003 | new 0, changed 0, unchanged 23
+2026-12-22T14:34:11.897Z [info] triage sonarqube -> findings retrieved task=cycle-003
+2026-12-22T14:34:11.898Z [info] planning analyze -> no new findings; deferring analysis until the next poll task=cycle-003
+2026-12-22T14:34:11.912Z [info] runner checkpoint -> saved cycle-003 task=cycle-003 | generation 2, active 2s, model calls 0/8
+2026-12-22T14:34:11.914Z [info] runner wait -> sleeping 30s until the next poll
+2026-12-22T14:34:42.822Z [info] triage scan -> scanned 21 files, 0 actionable task=cycle-004 | new 0, changed 0, unchanged 23
+2026-12-22T14:34:42.823Z [info] triage sonarqube -> findings retrieved task=cycle-004
+2026-12-22T14:34:42.824Z [info] planning analyze -> no new findings; deferring analysis until the next poll task=cycle-004
+2026-12-22T14:34:42.839Z [info] runner checkpoint -> saved cycle-004 task=cycle-004 | generation 3, active 3s, model calls 0/8
+2026-12-22T14:34:42.840Z [info] runner wait -> sleeping 30s until the next poll
+2026-12-22T14:35:13.700Z [info] triage scan -> scanned 21 files, 0 actionable task=cycle-005 | new 0, changed 0, unchanged 23
+2026-12-22T14:35:13.701Z [info] triage sonarqube -> findings retrieved task=cycle-005
+2026-12-22T14:35:13.701Z [info] planning analyze -> no new findings; deferring analysis until the next poll task=cycle-005
+2026-12-22T14:35:13.712Z [info] runner checkpoint -> saved cycle-005 task=cycle-005 | generation 4, active 4s, model calls 0/8
+2026-12-22T14:35:13.713Z [info] runner wait -> sleeping 30s until the next poll
+2026-12-22T14:35:44.271Z [info] triage scan -> scanned 21 files, 0 actionable task=cycle-006 | new 0, changed 0, unchanged 23
+2026-12-22T14:35:44.273Z [info] triage sonarqube -> findings retrieved task=cycle-006
+2026-12-22T14:35:44.274Z [info] planning analyze -> no new findings; deferring analysis until the next poll task=cycle-006
+2026-12-22T14:35:44.289Z [info] runner checkpoint -> saved cycle-006 task=cycle-006 | generation 5, active 4s, model calls 0/8
+2026-12-22T14:35:44.291Z [info] runner wait -> sleeping 30s until the next poll
+2026-12-22T14:36:19.819Z [warn] runner init -> REHEARSAL — this evidence is not a qualifying run | short deterministic run, 5 min, zero live model calls
+2026-12-22T14:36:19.834Z [warn] runner resume -> resuming run crash-demo-20261222-200250 at generation 5 | stale temp files discarded: 0; completed cycles: 6
+2026-12-22T14:36:20.463Z [info] triage scan -> scanned 21 files, 0 actionable task=cycle-007 | new 0, changed 0, unchanged 23
+2026-12-22T14:36:20.464Z [info] triage sonarqube -> findings retrieved task=cycle-007
+2026-12-22T14:36:20.465Z [info] planning analyze -> no new findings; deferring analysis until the next poll task=cycle-007
+2026-12-22T14:36:20.479Z [info] runner checkpoint -> saved cycle-007 task=cycle-007 | generation 6, active 5s, model calls 0/8
+2026-12-22T14:36:20.482Z [info] runner wait -> sleeping 30s until the next poll
+2026-12-22T14:36:51.571Z [info] triage scan -> scanned 21 files, 0 actionable task=cycle-008 | new 0, changed 0, unchanged 23
+2026-12-22T14:36:51.573Z [info] triage sonarqube -> findings retrieved task=cycle-008
+2026-12-22T14:36:51.574Z [info] planning analyze -> no new findings; deferring analysis until the next poll task=cycle-008
+2026-12-22T14:36:51.587Z [info] runner checkpoint -> saved cycle-008 task=cycle-008 | generation 7, active 6s, model calls 0/8
+2026-12-22T14:36:51.589Z [info] runner wait -> sleeping 30s until the next poll
+2026-12-22T14:37:22.127Z [info] triage scan -> scanned 21 files, 0 actionable task=cycle-009 | new 0, changed 0, unchanged 23
+2026-12-22T14:37:22.129Z [info] triage sonarqube -> findings retrieved task=cycle-009
+2026-12-22T14:37:22.130Z [info] planning analyze -> no new findings; deferring analysis until the next poll task=cycle-009
+2026-12-22T14:37:22.147Z [info] runner checkpoint -> saved cycle-009 task=cycle-009 | generation 8, active 6s, model calls 0/8
+2026-12-22T14:37:22.149Z [info] runner wait -> sleeping 30s until the next poll
+2026-12-22T14:37:52.700Z [info] triage scan -> scanned 21 files, 0 actionable task=cycle-010 | new 0, changed 0, unchanged 23
+2026-12-22T14:37:52.702Z [info] triage sonarqube -> findings retrieved task=cycle-010
+2026-12-22T14:37:52.704Z [info] planning analyze -> no new findings; deferring analysis until the next poll task=cycle-010
+2026-12-22T14:37:52.722Z [info] runner checkpoint -> saved cycle-010 task=cycle-010 | generation 9, active 7s, model calls 0/8
+2026-12-22T14:37:52.724Z [info] runner wait -> sleeping 17s until the next poll
+2026-12-22T14:38:09.962Z [info] runner finalize -> run rehearsal completed | cycles 10, model calls 0/8
