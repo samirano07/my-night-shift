@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Night Shift • Morning report</title>
+﻿<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Night Shift • Morning report</title>
 <meta name="description" content="Replay 37 repository checkpoints, inspect 23 findings and read a four-panel comic from a six-hour Omega agent run.">
 <meta name="theme-color" content="#14162e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2314162e'/%3E%3Cpath d='M7 1h2v3h5v2h2v6h-2v2H2v-2H0V6h2V4h5z' fill='%2375f1c7'/%3E%3Cpath d='M3 7h10v5H3z' fill='%2314162e'/%3E%3Cpath d='M5 8h2v3H5zM9 8h2v3H9z' fill='white'/%3E%3C/svg%3E">
@@ -181,7 +181,7 @@ nav button:last-child{color:#ffdc81}
 @media(max-width:740px){#adventure{padding:8px}#dialogue{padding:10px;gap:8px}#portrait{width:30px}#dialogue p{font-size:14px}#commandbar{justify-content:center;gap:8px}#satchel span{padding:4px}#zone{font-size:17px}#adventure .row{gap:6px}#answers button{font-size:12px;text-align:left}#directions button{min-height:42px}nav button:last-child{grid-column:span 2}}
 </style>
 <main><header><b><em>✦</em> NIGHT SHIFT</b><small>MY-NIGHT-SHIFT &nbsp; / &nbsp; 23 DEC 2026</small><button id="watch">▶ Highlights · 24s</button><button id="readStory">▤ Comic</button><button id="sound" aria-pressed="false">♫ Sound off</button><a href="https://github.com/samirano07/my-night-shift">GitHub ↗</a></header>
-<section id="hero"><canvas id="sky" width="480" height="140"></canvas><canvas id="skyFx" width="480" height="140" role="presentation"></canvas><small>★ &nbsp; MORNING REPORT &nbsp; / &nbsp; RUN COMPLETE</small><h1><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Shift complete</span><canvas id="title" width="83" height="8"></canvas></h1>
+<section id="hero"><canvas id="sky" width="480" height="140"></canvas><canvas id="skyFx" width="480" height="140"></canvas><small>★ &nbsp; MORNING REPORT &nbsp; / &nbsp; RUN COMPLETE</small><h1><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Shift complete</span><canvas id="title" width="83" height="8"></canvas></h1>
 <p>Good morning, Samiran. Your crew analyzed 23 findings overnight. Two need human review. All 23 remain open.</p>
 <button id="play">▶ Play shift replay</button><button id="adventureStart">✦ Start adventure</button> <a href="#queue" id="jump">Review findings ↓</a></section>
 <div id="stats"></div>
@@ -240,7 +240,7 @@ nav button:last-child{color:#ffdc81}
 <small>Use ↑ ↓ or tap a lane. Collect gold stars and dodge pink glitches. A hit costs one star. Your score is separate from the recorded run.</small> <button id="bossJump">Fight the boss ↓</button><section id="trial">
 <div class="row"><h2>Boss battle · The False Alarm</h2><small id="streak"></small></div>
 <p>Make five review decisions based on the report. Practice only. No code changes.</p>
-<div id="battle"><canvas width="92" height="85" id="boss" role="presentation"></canvas><div><b id="round"></b><div id="hp"></div><h3 id="case">Review challenge</h3></div></div>
+<div id="battle"><canvas width="92" height="85" id="boss"></canvas><div><b id="round"></b><div id="hp"></div><h3 id="case">Review challenge</h3></div></div>
 <div id="options"></div><p id="feedback" role="status"></p>
 <button id="copyBoss">Link to battle</button> <button id="again" hidden>Next round →</button>
 </section><section id="lab">
@@ -272,7 +272,7 @@ nav button:last-child{color:#ffdc81}
 <p>Link buttons copy a URL on deployed sites. When opened from your computer they copy only the section ID. Append it to the address of the published version.</p></details></main><div id="cinema" role="dialog" aria-modal="true" aria-label="Night Shift highlights" hidden>
 <div id="movie">
 <div class="row"><b><em>✦</em> NIGHT SHIFT &nbsp; <span class="gold">/ HIGHLIGHTS</span></b><button id="closeMovie" aria-label="Close highlights">✕</button></div>
-<canvas id="show" width="960" height="420" role="presentation"></canvas>
+<canvas id="show" width="960" height="420"></canvas>
 <div id="story"><small></small><h2>Night Shift highlights</h2><p aria-live="polite"></p></div>
 <div id="chapters"></div>
 <div class="row"><small id="clock"></small><div><button id="back" aria-label="Previous chapter">◀</button> <button id="hold">Pause</button> <button id="forward" aria-label="Next chapter">▶</button> <button id="copyScene">Link</button><button id="full">⛶</button></div></div>
