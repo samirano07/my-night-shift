@@ -1,4 +1,4 @@
-# My Night Shift
+﻿# My Night Shift
 
 
 [![Interactive Dashboard](https://img.shields.io/badge/Play-Morning_Dashboard-70F8CA?style=for-the-badge&logo=github&logoColor=white)](https://samirano07.github.io/my-night-shift/)
@@ -519,7 +519,7 @@ main branch with zero open issues.
 | New code reliability | A |
 | New code security | A |
 | New code maintainability | A |
-| New code duplication | 1.1% |
+| New code duplication | 0.9% |
 | Security hotspots reviewed | 100% |
 
 - [SonarQube preflight evidence](evidence/sonarqube/sonar-preflight.log)
