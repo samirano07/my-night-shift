@@ -482,3 +482,60 @@ findings can differ from SonarQube's reported issues.
 - Deterministic fallback when model inference is unavailable.
 - Incremental analysis of new and changed findings.
 - Timestamped execution evidence and morning reports.
+
+
+## Built with Tirion and Omega
+
+### Tirion — AI-assisted development
+
+Tirion was used throughout development to assist with:
+
+- Multi-agent workflow implementation.
+- Gemini provider integration and debugging.
+- Structured output validation.
+- Checkpoint and crash recovery implementation.
+- Model usage controls and budget enforcement.
+- Regression test development and execution.
+
+The implementation was subsequently reviewed, manually refined
+and validated through automated tests and live integration runs.
+
+### Omega — Agent execution framework
+
+Night Shift uses the Future AGI Omega SDK (`@future-agi/omega-core`)
+to define and execute three specialized agents.
+
+| Agent | Responsibility |
+|---|---|
+| Triage | Organizes and prioritizes repository findings |
+| Planning | Generates structured remediation decisions |
+| Verification | Evaluates analyses and available verification evidence |
+
+Each agent executes in an isolated Omega runtime with explicit
+application-level handoffs between stages.
+
+### Omega capabilities used
+
+| Omega capability | Implementation |
+|---|---|
+| Agent definitions | `agent()` |
+| Runtime creation | `createOmega()` |
+| Agent execution | `app.run()` |
+| Model provider integration | `createProviderFromModel()` |
+| Structured planning | JSON schema output |
+| Multi-agent coordination | Explicit application-level handoffs |
+| Per-invocation limits | `maxModelCalls` |
+| Runtime retry controls | `modelRetry` |
+
+### Implementation references
+
+- [Agent definitions and execution](src/night-shift/crew.ts)
+- [Gemini model provider](src/night-shift/provider.ts)
+- [Workflow orchestration](src/night-shift/runner.ts)
+- [Structured planning and validation](src/night-shift/planning.ts)
+- [Model usage controls](src/usage-cap.ts)
+- [Checkpoint recovery](src/checkpoint.ts)
+- [Overnight execution evidence](evidence/qualifying/)
+- [Crash recovery evidence](evidence/crash-recovery/)
+- [SonarQube evidence](evidence/sonarqube/)
+
